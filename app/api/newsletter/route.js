@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { sendMail } from "@/app/lib/mailjetClient";
 
 export async function POST(request) {
   try {
@@ -18,21 +18,14 @@ export async function POST(request) {
       );
     }
 
-    // Kreiranje SMTP transportera
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || "587"),
-      secure: process.env.SMTP_PORT === "465", // true za 465, false za ostale portove
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    });
+    const senderEmail = process.env.SITE_MAIL_SENDER || process.env.SMTP_USER;
+    const adminEmail =
+      process.env.CONTACT_EMAIL || process.env.SITE_MAIL_RECEIVER;
 
     // Email koji se šalje admin-u (vama)
-    const adminMailOptions = {
-      from: process.env.SMTP_USER,
-      to: process.env.CONTACT_EMAIL,
+    const adminMail = {
+      from: { Email: senderEmail, Name: "Patike za trčanje" },
+      to: adminEmail,
       subject: "Nova newsletter prijava - Patike za trčanje",
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -47,8 +40,8 @@ export async function POST(request) {
     };
 
     // Email koji se šalje korisniku (potvrda)
-    const userMailOptions = {
-      from: process.env.SMTP_USER,
+    const userMail = {
+      from: { Email: senderEmail, Name: "Patike za trčanje" },
       to: email,
       subject: "Dobrodošli - Patike za trčanje Newsletter",
       html: `
@@ -87,8 +80,8 @@ export async function POST(request) {
     };
 
     // Slanje oba email-a
-    await transporter.sendMail(adminMailOptions);
-    await transporter.sendMail(userMailOptions);
+    await sendMail(adminMail);
+    await sendMail(userMail);
 
     return NextResponse.json(
       { message: "Email uspešno poslat" },
