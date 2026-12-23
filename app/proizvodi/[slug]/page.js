@@ -145,9 +145,14 @@ export async function generateStaticParams() {
   }));
 }
 
-export const metadata = {
-  title: "Proizvod - Sesame Shop",
-  description: "Detaljne informacije o proizvodu",
-};
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+
+  return {
+    title: "Proizvod - Sesame Shop",
+    description: "Detaljne informacije o proizvodu",
+    alternates: { canonical: `/proizvodi/${slug}` },
+  };
+}
 
 export const dynamic = "force-dynamic";

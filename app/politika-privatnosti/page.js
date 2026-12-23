@@ -1,4 +1,5 @@
 export const metadata = {
+  alternates: { canonical: "/politika-privatnosti" },
   title: "Politika privatnosti - Patike za trčanje",
   description:
     "Politika privatnosti za patike-za-trcanje.rs - Kako čuvamo i koristimo vaše podatke",

@@ -17,6 +17,19 @@ import SubcategorySelect from "@/app/components/SubcategorySelect";
 
 const PRODUCTS_PER_PAGE = 9;
 
+export async function generateMetadata({ params, searchParams }) {
+  const { slug } = await params;
+  const { subcategory, page } = await searchParams;
+
+  // Filter i strana su poseban sadržaj, pa ulaze u canonical
+  const query = new URLSearchParams();
+  if (subcategory) query.set("subcategory", subcategory);
+  if (Number(page) > 1) query.set("page", page);
+  const suffix = query.size ? `?${query}` : "";
+
+  return { alternates: { canonical: `/kategorije/${slug}${suffix}` } };
+}
+
 export default async function CategoryPage({ params, searchParams }) {
   const { slug } = await params;
   const awaitedSearchParams = await searchParams;

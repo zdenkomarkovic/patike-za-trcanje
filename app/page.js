@@ -1,4 +1,4 @@
-﻿import HeroSection from "./components/sections/HeroSection";
+import HeroSection from "./components/sections/HeroSection";
 import CategoriesSection from "./components/sections/CategoriesSection";
 import AboutSection from "./components/sections/AboutSection";
 import FeaturesSection from "./components/sections/FeaturesSection";
@@ -9,6 +9,10 @@ import TrailSection from "./components/sections/TrailSection";
 import Runners from "./components/sections/Runners";
 import AboutMe from "./components/sections/AboutMe";
 import GuideBanner from "./components/GuideBanner";
+
+export const metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   // Dohvatanje kategorija iz Sanity CMS-a

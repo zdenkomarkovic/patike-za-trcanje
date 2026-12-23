@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   title: "Sesame Shop - Patike za trčanje | Sreten Spasić",
   description:
     "Profesionalne patike za trčanje raznih brendova. Za početnike, rekreativce i napredne trkače. Kvalitet i tradicija.",
-  url: "https://patikezatrcanje.rs",
+  url: "https://www.patikezatrcanje.rs",
 
   company: {
     name: "Sesame Shop",

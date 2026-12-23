@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import "./globals.css";
+import { SITE_CONFIG } from "./constants/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,6 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_CONFIG.url),
   title: "Sesame Shop - Patike za trčanje | Sreten Spasić",
   description:
     "Profesionalne patike za trčanje raznih brendova. Za početnike, rekreativce i napredne trkače. Kvalitet i tradicija.",
@@ -27,9 +29,6 @@ export const metadata = {
   },
   manifest: "/site.webmanifest",
   keywords: ["", ""],
-  alternates: {
-    canonical: "https://patikezatrcanje.rs",
-  },
 };
 
 export default function RootLayout({ children }) {
