@@ -11,7 +11,7 @@ export default function ImageGallery({ images, productName }) {
   const selectedImage = images[selectedIndex];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-2 lg:space-y-4">
       {/* Glavna slika */}
       <div className="relative group">
         <div 
@@ -37,10 +37,58 @@ export default function ImageGallery({ images, productName }) {
           </div>
         </div>
       </div>
+
+        {/* Strelice - samo na mobilnom */}
+        {images.length > 1 && (
+          <>
+            <button
+              type="button"
+              aria-label="Prethodna slika"
+              onClick={() => setSelectedIndex(selectedIndex > 0 ? selectedIndex - 1 : images.length - 1)}
+              className="lg:hidden absolute left-2 top-1/2 -translate-y-1/2 text-white bg-black/50 rounded-full p-3"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="Sledeća slika"
+              onClick={() => setSelectedIndex(selectedIndex < images.length - 1 ? selectedIndex + 1 : 0)}
+              className="lg:hidden absolute right-2 top-1/2 -translate-y-1/2 text-white bg-black/50 rounded-full p-3"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </>
+        )}
   </div>
-      {/* Thumbnail slike */}
+      {/* Tačkice - samo na mobilnom */}
       {images.length > 1 && (
-        <div className="grid grid-cols-4 gap-3">
+        <div className="lg:hidden flex flex-wrap justify-center">
+          {images.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              aria-label={`Slika ${index + 1}`}
+              aria-current={selectedIndex === index}
+              onClick={() => setSelectedIndex(index)}
+              className="p-1.5"
+            >
+              <span
+                className={`block w-2.5 h-2.5 rounded-full bg-current ${
+                  selectedIndex === index ? '' : 'opacity-30'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Thumbnail slike - samo na desktopu */}
+      {images.length > 1 && (
+        <div className="hidden lg:grid grid-cols-4 gap-3">
           {images.map((image, index) => (
             <div 
               key={index} 

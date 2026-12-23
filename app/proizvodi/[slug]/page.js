@@ -52,23 +52,34 @@ export default async function ProductPage({ params }) {
     <div className="min-h-screen primarybg pt-20">
       {/* Proizvod detalji */}
       <div className="secondary primarytext min-h-screen ">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Informacije - PRIKAZUJE SE PRVO NA MOBILNOM */}
-            <div className="space-y-10 text-center order-1 lg:order-2">
-              <div>
-                <h1 className="text-2xl md:text-5xl text font-bold mb-6">
-                  {product.name}
-                </h1>
-                {product.category && (
-                  <Link
-                    href={`/kategorije/${product.category.slug.current}`}
-                    className=" font-medium"
-                  >
-                    {product.category.name}
-                  </Link>
-                )}
-              </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-12">
+          {/* Mobilni: naslov, slike, opis. Desktop: slike levo, naslov i opis desno */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-y-4 lg:gap-y-10 lg:gap-x-12">
+            {/* Naslov */}
+            <div className="text-center lg:col-start-2 lg:row-start-1">
+              <h1 className="text-2xl md:text-5xl text font-bold mb-2 lg:mb-6">
+                {product.name}
+              </h1>
+              {product.category && (
+                <Link
+                  href={`/kategorije/${product.category.slug.current}`}
+                  className=" font-medium"
+                >
+                  {product.category.name}
+                </Link>
+              )}
+            </div>
+
+            {/* Galerija slika */}
+            <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2">
+              <ImageGallery
+                images={product.images}
+                productName={product.name}
+              />
+            </div>
+
+            {/* Opis i upit */}
+            <div className="space-y-6 lg:space-y-10 text-center lg:col-start-2 lg:row-start-2">
               {product.description && (
                 <div className="prose max-w-none text-lg leading-relaxed">
                   <PortableText value={product.description} />
@@ -114,14 +125,6 @@ export default async function ProductPage({ params }) {
                 </a>
                 <p className="text-base mt-1">Tu sam da pomognem oko izbora</p>
               </div>
-            </div>
-
-            {/* Galerija slika - PRIKAZUJE SE DRUGO NA MOBILNOM */}
-            <div className="order-2 lg:order-1">
-              <ImageGallery
-                images={product.images}
-                productName={product.name}
-              />
             </div>
           </div>
         </div>
