@@ -148,8 +148,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
 
+  const name = await client.fetch(
+    `*[_type == "product" && slug.current == $slug][0].name`,
+    { slug }
+  );
+
   return {
-    title: "Proizvod - Sesame Shop",
+    title: name ? `${name} - Sesame Shop` : "Proizvod - Sesame Shop",
     description: "Detaljne informacije o proizvodu",
     alternates: { canonical: `/proizvodi/${slug}` },
   };
